@@ -1391,3 +1391,28 @@ input[type='range'] {
   border-radius: 12px;
   margin-bottom: var(--space-5);
 }
+
+/* Builder credit -------------------------------------------------------- */
+/* flex-basis: 100% drops it onto its own full-width row at the bottom of
+   the footer. .footer-inner is a four-column flex row on desktop, so
+   without this the credit would become a fifth column and squeeze the
+   rest. On mobile the footer stacks anyway and it simply lands last. */
+
+.footer-credit {
+  flex-basis: 100%;
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.footer-credit a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-credit a:hover {
+  color: var(--brand-accent);
+}
