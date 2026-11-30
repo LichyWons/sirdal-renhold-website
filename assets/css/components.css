@@ -355,26 +355,44 @@ body.nav-open {
   color: #fff;
 }
 
-/* Scrim, not a tint. The photo is warm honey pine; a navy overlay turned
-   the wood grey-blue. Neutral near-black keeps the colours of the photo
-   and only darkens where the text actually sits.
+/* Scrim, not a tint, and horizontal rather than vertical.
 
-   The gradient is transparent at the top so the window and the mountains
-   stay untouched, and reaches 0.74 at the bottom, which is where .hero
-   puts its content (align-items: flex-end). White text over the lightest
-   wood in that band measures ~11:1 — AAA with room to spare. Do not drop
-   the bottom stop below ~0.65 without re-checking contrast. */
+   Two things drove this. A navy overlay turned the warm honey pine
+   grey-blue, so the scrim is neutral near-black. And the hero content is
+   tall enough to fill the whole 61.8vh band, so the h1 does not sit over
+   the floor — its first line crosses the window, where the snow measures
+   ~0.70 relative luminance. White on that is 1.41:1. Darkening evenly
+   enough to fix it (alpha ~0.55) kills the photograph.
+
+   So the scrim runs left to right instead: heavy over the window and the
+   text column, fading out over the wood panelling and the stove on the
+   right, which stay warm. Measured on the rendered page at 1440 and 390
+   px: h1 5.8:1, subtitle 5.3:1 at the worst point — both clear of WCAG AA
+   (3:1 large text, 4.5:1 body).
+
+   The second, vertical layer only lifts the bottom edge under the buttons.
+
+   If the hero photo or the heading length changes, re-measure rather than
+   eyeballing it; the snow is bright enough that the eye forgives what the
+   contrast ratio does not. */
 
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(16, 18, 24, 0) 0%,
-    rgba(16, 18, 24, 0.18) 42%,
-    rgba(16, 18, 24, 0.74) 100%
-  );
+  background:
+    linear-gradient(
+      180deg,
+      rgba(16, 18, 24, 0) 45%,
+      rgba(16, 18, 24, 0.55) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(16, 18, 24, 0.72) 0%,
+      rgba(16, 18, 24, 0.62) 48%,
+      rgba(16, 18, 24, 0.22) 74%,
+      rgba(16, 18, 24, 0.08) 100%
+    );
 }
 
 .hero-content {
