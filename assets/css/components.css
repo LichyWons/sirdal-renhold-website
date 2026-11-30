@@ -1250,7 +1250,7 @@ input[type='range'] {
    question does the self-selecting: a private customer reads past it. */
 
 .hero-b2b {
-  margin: 0;
+  margin: var(--space-4) 0 0;
   font-size: var(--fs-sm);
   color: rgba(255, 255, 255, 0.82);
 }
@@ -1366,4 +1366,28 @@ input[type='range'] {
   .form-row {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* Select arrow ---------------------------------------------------------- */
+/* The native arrow is drawn hard against the right border in some browsers
+   whatever padding-right says, so it ends up touching the edge. Drawing our
+   own keeps the gap identical everywhere, and padding-right reserves room
+   for it so a long option label never runs underneath. */
+
+.form-field select,
+.wizard-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: var(--space-6);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C6270' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  background-size: 16px 16px;
+}
+
+/* Images that sit in the flow of page copy, not inside a card. Without
+   this they butt straight up against the paragraph below. */
+.content-image {
+  border-radius: 12px;
+  margin-bottom: var(--space-5);
 }
