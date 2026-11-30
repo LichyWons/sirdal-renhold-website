@@ -123,11 +123,19 @@ export const PRICING = {
     label: 'Dødsbo',
     note: 'Pris fastsettes etter befaring',
   },
-};
 
-// ---------------------------------------------------------------------
-// Out of scope for this delivery
-// ---------------------------------------------------------------------
-// Vedlevering, plenklipping, gressklipping på tak and snømåking are new
-// services from the client's notes, billed separately as additional work.
-// They are deliberately absent here so nothing half-built ships.
+  // Services the client added on 20 Oct. She asked for contact / individual
+  // quoting where no fixed rate exists, so none of these carry a price and
+  // none of them enter the calculator — they are cards on /tjenester that
+  // route to the enquiry form.
+  other: {
+    vedlevering: { key: 'vedlevering', label: 'Vedlevering', quoteOnly: true },
+    plenklipping: { key: 'plenklipping', label: 'Plenklipping', quoteOnly: true },
+    torvtak: {
+      key: 'torvtak',
+      label: 'Gressklipping på torvtak',
+      quoteOnly: true,
+    },
+    snomaking: { key: 'snomaking', label: 'Snømåking', quoteOnly: true },
+  },
+};

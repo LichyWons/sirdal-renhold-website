@@ -6,12 +6,12 @@
    comes from scale, colour and space — when every label is 700, nothing
    reads as emphasised.
 
-   Header breakpoint is 65rem (1040px), not 45rem. Between 720px and
-   1040px the row (logo + five links + CTA + phone) does not fit and
+   Header breakpoint is 70rem (1120px), not 45rem. Between 720px and
+   1120px the row (logo + five links + CTA + phone) does not fit and
    wraps onto itself. The hamburger stays until there is genuinely room.
    Below that width the phone link is hidden too — the sticky CTA bar
    carries "Ring oss", so the number is never out of reach. The bar hides
-   at the same 65rem, so the two switch together. */
+   at the same 70rem, so the two switch together. */
 
 /* Breadcrumbs ------------------------------------------------------------- */
 
@@ -283,7 +283,7 @@ body.nav-open {
   overflow: hidden;
 }
 
-@media (min-width: 65rem) {
+@media (min-width: 70rem) {
   .header-inner {
     flex-wrap: nowrap;
     gap: var(--space-5);
@@ -324,7 +324,7 @@ body.nav-open {
     flex-direction: row;
     align-items: center;
     padding: 0;
-    gap: var(--space-5);
+    gap: var(--space-4);
   }
 
   .main-nav a {
@@ -1119,7 +1119,7 @@ input[type='range'] {
 }
 
 /* Sticky mobile CTA bar --------------------------------------------------------------- */
-/* Hidden at 65rem, the same width the header switches to its desktop
+/* Hidden at 70rem, the same width the header switches to its desktop
    layout — below that the nav is collapsed, the header phone link is
    hidden, and this bar carries both the CTA and the phone number. */
 
@@ -1148,7 +1148,7 @@ input[type='range'] {
   transform: translateY(0);
 }
 
-@media (min-width: 65rem) {
+@media (min-width: 70rem) {
   .sticky-cta {
     display: none;
   }
@@ -1158,5 +1158,212 @@ input[type='range'] {
   .sticky-cta,
   .wizard-progress-bar > span {
     transition: none;
+  }
+}
+
+/* Partner band (index.html) ------------------------------------------- */
+/* A navy full-bleed band between the service cards and the reviews. The
+   rest of the page is white, so the band reads as a separate lane before
+   a single word of it is read — that is the whole point: a business
+   visitor should not have to work out that this part is for them. */
+
+.partner-band {
+  background: var(--brand-900);
+  color: #fff;
+  padding-block: var(--space-6);
+}
+
+.partner-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--brand-accent);
+  margin-bottom: var(--space-3);
+}
+
+.partner-eyebrow::before {
+  content: '';
+  width: 21px;
+  height: 2px;
+  background: var(--brand-accent);
+  flex-shrink: 0;
+}
+
+.partner-band h2 {
+  color: #fff;
+  margin-bottom: var(--space-3);
+}
+
+.partner-lead {
+  color: rgba(255, 255, 255, 0.86);
+  max-width: var(--measure);
+  margin-bottom: var(--space-4);
+}
+
+.partner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* Inverted button: on navy the white fill is the strongest signal
+   available, and it keeps the brand blue reserved for the private CTA. */
+.partner-band .btn-invert {
+  background: #fff;
+  color: var(--brand-900);
+}
+
+.partner-band .btn-invert:hover {
+  background: var(--brand-accent);
+  color: var(--brand-900);
+}
+
+.partner-aside {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.partner-aside a {
+  color: #fff;
+}
+
+.partner-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+  padding: var(--space-3) 0 0;
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.partner-points li {
+  margin-top: 0;
+}
+
+/* Hero shortcut ------------------------------------------------------- */
+/* One quiet line under the hero buttons rather than a third button. The
+   question does the self-selecting: a private customer reads past it. */
+
+.hero-b2b {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-b2b a {
+  color: var(--brand-accent);
+  margin-left: var(--space-1);
+  text-decoration-color: rgba(1, 189, 242, 0.5);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.hero-b2b a:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+
+/* Partner page (samarbeid.html) --------------------------------------- */
+
+.partner-benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-6);
+}
+
+.partner-benefits li {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: var(--space-4);
+  margin-top: 0;
+}
+
+.partner-benefits strong {
+  display: block;
+  color: var(--ink-900);
+  font-weight: var(--weight-medium);
+  margin-bottom: var(--space-1);
+}
+
+.partner-benefits span {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+/* Golden-ratio split: the form is the major column, the direct-contact
+   card the minor one — an equal partner, not a footnote. */
+.partner-split {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 56rem) {
+  .partner-split {
+    grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+}
+
+.partner-card {
+  background: var(--surface-alt);
+  border-radius: 12px;
+  padding: var(--space-4);
+}
+
+.partner-person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.partner-initials {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--brand-900);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--weight-medium);
+  flex-shrink: 0;
+}
+
+.partner-card dl {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.partner-card dt {
+  font-weight: var(--weight-medium);
+  color: var(--ink-900);
+}
+
+.partner-card dd {
+  margin: 0 0 var(--space-2);
+}
+
+.form-row {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 35rem) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
   }
 }

@@ -52,10 +52,12 @@ export default async (req) => {
   }
 
   let data;
+  let formName = '';
   try {
     const body = await req.json();
     // Netlify wraps the fields in `payload.data`.
     data = body?.payload?.data ?? body?.data ?? {};
+    formName = body?.payload?.form_name ?? body?.form_name ?? '';
   } catch (err) {
     console.error('[auto-svar] could not parse submission', err);
     return new Response('bad payload', { status: 400 });
@@ -71,7 +73,11 @@ export default async (req) => {
     return new Response('skipped', { status: 200 });
   }
 
-  const summary = buildSummary(data);
+  // Business enquiries get their own wording: no price estimate to echo
+  // back, and the 24-hour promise made on /samarbeid.html has to be
+  // repeated here or the confirmation quietly contradicts the page.
+  const isPartner = formName === 'samarbeid';
+  const summary = isPartner ? buildPartnerSummary(data) : buildSummary(data);
 
   try {
     const res = await fetch(RESEND_ENDPOINT, {
@@ -84,8 +90,10 @@ export default async (req) => {
         from,
         to: [email],
         ...(replyTo ? { reply_to: replyTo } : {}),
-        subject: 'Vi har mottatt forespørselen din – Sirdal Renhold AS',
-        text: plainText(name, summary),
+        subject: isPartner
+          ? 'Takk for henvendelsen – Sirdal Renhold AS'
+          : 'Vi har mottatt forespørselen din – Sirdal Renhold AS',
+        text: isPartner ? partnerText(name, summary) : plainText(name, summary),
       }),
     });
 
@@ -126,6 +134,43 @@ function buildSummary(data) {
   add('Melding', data.message);
 
   return lines;
+}
+
+// Mirrors the six fields on /samarbeid.html.
+function buildPartnerSummary(data) {
+  const lines = [];
+  const add = (label, value) => {
+    const v = String(value ?? '').trim();
+    if (v) lines.push(`${label}: ${v}`);
+  };
+
+  add('Bedrift', data.bedrift);
+  add('Kontaktperson', data.name);
+  add('Telefon', data.phone);
+  add('Antall enheter', data.enheter);
+  add('Melding', data.message);
+
+  return lines;
+}
+
+function partnerText(name, summary) {
+  const greeting = name ? `Hei ${name},` : 'Hei,';
+
+  const block = summary.length
+    ? `\n\nDette har vi registrert:\n\n${summary.join('\n')}\n`
+    : '\n';
+
+  return `${greeting}
+
+takk for henvendelsen om fast samarbeid. Vi tar kontakt innen 24 timer på hverdager, så vi kan snakke gjennom omfang og finne en løsning som passer dere.${block}
+Haster det, er du velkommen til å ringe oss direkte på 462 15 212.
+
+Med vennlig hilsen
+Sylwia Wojtowicz
+Sirdal Renhold AS
+org.nr 934 822 706
+https://sirdalrenhold.no
+`;
 }
 
 function plainText(name, summary) {
